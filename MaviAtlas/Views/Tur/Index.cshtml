@@ -1,35 +1,44 @@
 ﻿@model List<MaviAtlas.Models.Tur>
-	@{
-		ViewData["Title"]="Türler";
-		var gruplar=(List<string>)ViewBag.Gruplar;
-	}
-	<h1>Deniz canlıları </h1>
-	<p>@Model.Count tür listeleniyor</p>
-	<p><a asp-action="Gruplar">Gruplara göre göster</a></p>
+@{
+    ViewData["Title"] = "Türler";
+    var gruplar = (List<string>)ViewBag.Gruplar;
+}
 
-	<form method="get">
-		<label>Grup
-			<select name="grup">
-				<option value="">Tümü</option>
-				@foreach (var g in gruplar)
-				{
-						<option value="@g" selected="@(g==(string?)ViewBag.SeciliGrup)">@g</option>
-					}
-			</select>
-		</label>
-		<button type="submit" class="btn btn-primary">Filtrele</button>
-	</form>
-	<div class="kartlar">
-			@foreach (var t in Model)
-		{
-		<div class="kart">
-			<a asp-action="Detay" asp-route-id="@t.Id">
-				<img src="~/images/turler/@(t.Id).jpg" alt="@t.TurkceAd" class="kart-foto" onerror="this.style.display='none'" />
-			</a>
-			<h3><a asp-action="Detay" asp-route-id="@t.Id">@t.TurkceAd</a></h3>
-			<p><em>@t.BilimselAd</em></p>
-			<p>@t.Grup - @t.YasamAlani</p>
-		</div>
-		}
-	</div>
-		
+<div class="page-header">
+    <div>
+        <h1>Deniz canlıları</h1>
+        <p class="page-subtitle">@Model.Count tür listeleniyor</p>
+    </div>
+    <a class="btn btn-atlas-outline" asp-action="Gruplar">Gruplara göre göster</a>
+</div>
+
+<form method="get" class="filter-bar">
+    <div class="filtre-grup">
+        <label for="grup">Biyolojik Grup</label>
+        <select id="grup" name="grup" class="atlas-select">
+            <option value="">Tümü</option>
+            @foreach (var g in gruplar)
+            {
+                <option value="@g" selected="@(g == (string?)ViewBag.SeciliGrup)">@g</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-atlas">Filtrele</button>
+</form>
+
+<div class="kartlar">
+    @foreach (var t in Model)
+    {
+        <div class="kart">
+            <a asp-action="Detay" asp-route-id="@t.Id" class="kart-foto-wrap">
+                <img src="~/images/turler/@(t.Id).jpg" alt="@t.TurkceAd" class="kart-foto" onerror="this.style.display='none'" />
+            </a>
+            <h3><a asp-action="Detay" asp-route-id="@t.Id">@t.TurkceAd</a></h3>
+            <p class="bilimsel-ad mb-2">@t.BilimselAd</p>
+            <div class="tag-list">
+                <span class="atlas-pill">@t.Grup</span>
+                <span class="atlas-pill">@t.YasamAlani</span>
+            </div>
+        </div>
+    }
+</div>

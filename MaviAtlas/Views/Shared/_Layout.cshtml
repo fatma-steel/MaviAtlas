@@ -10,21 +10,23 @@
     <link rel="stylesheet" href="~/MaviAtlas.styles.css" asp-append-version="true" />
 </head>
 <body class="@(ViewData["Arka"] ?? "arka-deniz")">
-    <partial name="_Header" />
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+<partial name="_Header" />
+
+<div class="container flex-grow-1 py-3">
+    <main role="main" class="pb-4">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="atlas-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>&copy; 2026 Mavi Atlas</span>
+        <a asp-area="" asp-controller="Home" asp-action="Privacy">Hakkında &amp; Kaynakça</a>
     </div>
+</footer>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Mavi Atlas - <a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a>
-        </div>
-    </footer>
+@await Component.InvokeAsync("RastgeleTur")
 
-    @await Component.InvokeAsync("RastgeleTur")
-
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

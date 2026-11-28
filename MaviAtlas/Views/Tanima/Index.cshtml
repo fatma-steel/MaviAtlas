@@ -5,18 +5,29 @@
     var govdeler = (List<string>)ViewBag.Govdeler;
 }
 
-<h1>Gördüğüm canlı ne?</h1>
-<p>Canlıyı nerede ve nasıl gördüğünü seç, olası türleri birlikte daraltalım.</p>
+<div class="row justify-content-center mt-3">
+    <div class="col-lg-7">
+        <div class="glass-panel">
+            <span class="hero-badge">Tür Tanıma Asistanı</span>
+            <h1 class="fw-bold mb-2">Gördüğüm canlı ne?</h1>
+            <p class="page-subtitle mb-4">Canlıyı nerede ve nasıl gördüğünü seç, olası türleri birlikte daraltalım.</p>
 
-@using (Html.BeginForm("Sonuc", "Tanima", FormMethod.Get, new { @class = "filtre" }))
-{
-    <label>
-        Yaşam alanı
-        @Html.DropDownList("alan", new SelectList(alanlar), "Bilmiyorum")
-    </label>
-    <label>
-        Vücut yapısı
-        @Html.DropDownList("govde", new SelectList(govdeler), "Bilmiyorum")
-    </label>
-    <button type="submit" class="btn btn-primary">Olası türleri göster</button>
-}
+            @using (Html.BeginForm("Sonuc", "Tanima", FormMethod.Get, new { @class = "d-flex flex-column gap-3" }))
+            {
+                <div class="filtre-grup">
+                    <label for="alan">Yaşam alanı</label>
+                    @Html.DropDownList("alan", new SelectList(alanlar), "Bilmiyorum", new { @class = "atlas-select" })
+                </div>
+
+                <div class="filtre-grup">
+                    <label for="govde">Vücut yapısı</label>
+                    @Html.DropDownList("govde", new SelectList(govdeler), "Bilmiyorum", new { @class = "atlas-select" })
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="btn btn-atlas w-100">Olası türleri göster</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

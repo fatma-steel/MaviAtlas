@@ -60,8 +60,6 @@ public class TurController : Controller
                         return Json(new { basarili = false, isFavori = false, uyari = mesaj });
                     }
                 }
-            
-   
                 return Json(new { basarili = false, isFavori = false, uyari = "Zaten bir favori canlınız var!" });
             }
 

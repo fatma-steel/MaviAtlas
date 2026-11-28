@@ -2,34 +2,28 @@
 
 @if (Model != null)
 {
-    <div class="position-fixed shadow rounded-3 overflow-hidden d-flex flex-column border border-light-subtle" 
-         style="top: 80px; right: 20px; width: 230px; z-index: 1050; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px);">
-        
-        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom" style="background-color: rgba(13, 110, 253, 0.1);">
-            <span class="text-primary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.2px;">GÜNÜN CANLISI</span>
-            <button type="button" class="btn-close" style="font-size: 0.5rem;" 
-                    onclick="this.closest('.position-fixed').remove(); return false;" aria-label="Kapat"></button>
+    <div class="gunun-canlisi-widget">
+        <div class="gunun-canlisi-ust">
+            <span class="gunun-canlisi-etiket">GÜNÜN CANLISI</span>
+            <button type="button" class="btn-close btn-close-white" style="font-size: 0.55rem;"
+                    onclick="this.closest('.gunun-canlisi-widget').remove(); return false;" aria-label="Kapat"></button>
         </div>
-        
-        <a asp-controller="Tur" asp-action="Detay" asp-route-id="@Model.Id" class="text-decoration-none text-dark p-3 d-block" 
-           style="transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.03)'" onmouseout="this.style.backgroundColor='transparent'">
-            
+
+        <a asp-controller="Tur" asp-action="Detay" asp-route-id="@Model.Id" class="gunun-canlisi-icerik">
             @if (!string.IsNullOrEmpty(Model.FotoKaynak))
             {
-               <img src="~/images/turler/@(Model.Id).jpg" alt="@Model.TurkceAd" class="w-100 rounded mb-2 object-fit-cover shadow-sm" style="height: 110px;" onerror="this.style.display='none'" />
+                <img src="~/images/turler/@(Model.Id).jpg" alt="@Model.TurkceAd" class="gunun-canlisi-foto" onerror="this.style.display='none'" />
             }
 
-            <h6 class="fw-bold text-dark mb-2 text-truncate" title="@Model.TurkceAd">@Model.TurkceAd</h6>
-            
-            <div class="d-flex flex-column gap-1 text-muted" style="font-size: 0.8rem;">
-                <div class="d-flex justify-content-between border-bottom pb-1 border-secondary-subtle">
-                    <span class="fw-medium">Grup:</span>
-                    <span>@Model.Grup</span>
-                </div>
-                <div class="d-flex justify-content-between pt-1">
-                    <span class="fw-medium">Gövde:</span>
-                    <span>@Model.Govde</span>
-                </div>
+            <h6 class="fw-bold text-white mb-1 text-truncate" title="@Model.TurkceAd">@Model.TurkceAd</h6>
+
+            <div class="gunun-canlisi-satir">
+                <span>Grup</span>
+                <span class="text-white fw-medium">@Model.Grup</span>
+            </div>
+            <div class="gunun-canlisi-satir">
+                <span>Gövde</span>
+                <span class="text-white fw-medium">@Model.Govde</span>
             </div>
         </a>
     </div>

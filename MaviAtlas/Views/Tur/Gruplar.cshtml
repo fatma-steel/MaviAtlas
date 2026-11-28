@@ -4,21 +4,29 @@
     ViewData["Arka"] = "arka-deniz";
 }
 
-<h1>Gruplara göre türler</h1>
-<p><a asp-action="Index">Tüm türleri listele</a></p>
+<div class="page-header">
+    <div>
+        <h1>Gruplara göre türler</h1>
+        <p class="page-subtitle">Toplam @Model.Count biyolojik grup</p>
+    </div>
+    <a class="btn btn-atlas-outline" asp-action="Index">Tüm türleri listele</a>
+</div>
 
 @foreach (var grup in Model)
 {
-    <h2>@($"{grup.Key} ({grup.Count()} tür)")</h2>
+    <h2 class="grup-baslik">
+        <span>@grup.Key</span>
+        <span class="atlas-pill">@grup.Count() tür</span>
+    </h2>
     <div class="kartlar">
         @foreach (var t in grup)
         {
             <div class="kart">
-                <a asp-action="Detay" asp-route-id="@t.Id">
-                    <img src="~/images/turler/@(t.Id).jpg"  alt="@t.TurkceAd"  class="kart-foto" onerror="this.style.display='none'"/>
+                <a asp-action="Detay" asp-route-id="@t.Id" class="kart-foto-wrap">
+                    <img src="~/images/turler/@(t.Id).jpg" alt="@t.TurkceAd" class="kart-foto" onerror="this.style.display='none'" />
                 </a>
                 <h3><a asp-action="Detay" asp-route-id="@t.Id">@t.TurkceAd</a></h3>
-                <p><em>@t.BilimselAd</em></p>
+                <p class="bilimsel-ad mb-0">@t.BilimselAd</p>
             </div>
         }
     </div>

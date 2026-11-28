@@ -4,7 +4,26 @@
 }
 
 <section class="hero">
+    <span class="hero-badge">Deniz Biyoçeşitliliği Rehberi</span>
     <h1>Mavi Atlas</h1>
-    <p>Deniz canlılarını listeleyen, filtreleyen ve soru-cevapla tür tanımaya yardım eden bir web sitesi.</p>
-    <a class="btn btn-primary btn-lg" asp-controller="Tur" asp-action="Index">Türlere göz at</a>
+    <p>Deniz canlılarını listeleyen, yaşam alanlarına göre filtreleyen ve gözlem ipuçlarıyla tür tanımaya yardımcı olan dijital deniz rehberi.</p>
+    <div class="hero-actions">
+        <a class="btn btn-atlas" asp-controller="Tur" asp-action="Index">Türlere göz at</a>
+        <a class="btn btn-atlas-outline" asp-controller="Tanima" asp-action="Index">Gördüğüm canlı ne?</a>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <h3>Tür Kataloğu</h3>
+        <p>Kayıtlı deniz canlılarını bilimsel adları, yaşam alanları ve fotoğraflarıyla tek ekranda incele.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Taksonomik Gruplar</h3>
+        <p>Canlıları ait oldukları biyolojik gruplara göre ayrılmış düzenli başlıklar altında keşfet.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Gözlemle Tür Tanıma</h3>
+        <p>Gördüğün canlının yaşam alanını ve vücut yapısını seçerek olası türleri saniyeler içinde daralt.</p>
+    </div>
 </section>

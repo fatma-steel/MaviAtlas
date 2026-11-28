@@ -1,29 +1,46 @@
 ﻿@model List<MaviAtlas.Models.Tur>
 @{
-	ViewData["Title"] = "Olası türler";
-	ViewData["Arka"] = "arka-balina";
+    ViewData["Title"] = "Olası türler";
+    ViewData["Arka"] = "arka-balina";
 }
 
-<h1> @Model.Count olası tür </h1>
-<p> Yaşam alanı: @ViewBag.Alan  Vücut yapısı: @ViewBag.Govde </p>
+<div class="page-header">
+    <div>
+        <h1>@Model.Count olası tür</h1>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="atlas-pill">Yaşam alanı: @ViewBag.Alan</span>
+            <span class="atlas-pill">Vücut yapısı: @ViewBag.Govde</span>
+        </div>
+    </div>
+    <a class="btn btn-atlas-outline" asp-action="Index">Yeniden dene</a>
+</div>
 
 @if (Model.Count == 0)
 {
-	<p> Bu özelliklere uyan tür bulunamadı. Daha az seçenek işaretlemeyi dene. </p>
-
+    <div class="glass-panel text-center my-4">
+        <h3 class="mb-2">Eşleşen tür bulunamadı</h3>
+        <p class="page-subtitle mb-3">Bu özelliklere uyan kayıtlı bir canlı yok. Seçeneklerden birini "Bilmiyorum" olarak bırakmayı deneyebilirsin.</p>
+        <a class="btn btn-atlas" asp-action="Index">Filtreleri sıfırla</a>
+    </div>
+}
+else
+{
+    <div class="kartlar">
+        @foreach (var t in Model)
+        {
+            <div class="kart">
+                <a asp-controller="Tur" asp-action="Detay" asp-route-id="@t.Id" class="kart-foto-wrap">
+                    <img src="~/images/turler/@(t.Id).jpg" alt="@t.TurkceAd" class="kart-foto" onerror="this.style.display='none'" />
+                </a>
+                <h3><a asp-controller="Tur" asp-action="Detay" asp-route-id="@t.Id">@t.TurkceAd</a></h3>
+                <p class="bilimsel-ad mb-2">@t.BilimselAd</p>
+                <div class="tag-list">
+                    <span class="atlas-pill">@t.Grup</span>
+                    <span class="atlas-pill">@t.YasamAlani</span>
+                </div>
+            </div>
+        }
+    </div>
 }
 
-<div class="karlar">
-	@foreach(var t in Model)
-	{
-		<div class="kart">
-			<h3> @t.TurkceAd </h3>
-			<p><em> @t.BilimselAd </em></p>
-			<p>@t.Grup - @t.YasamAlani </p>
-			<p> <a asp-controller = "Tur" asp-action ="Detay" asp-route-id="@t.Id">Detay</a></p>
-		</div>
-	}
-</div>
-
-<p class = "uyari"> Sonuç kesin tür adı değil, olası türlerdir.</p>
-<p> <a asp-action="Index">Yeniden dene </a></p>
+<p class="uyari">Not: Listelenen sonuçlar kesin teşhis değil, seçilen kriterlere uyan olası türlerdir.</p>
