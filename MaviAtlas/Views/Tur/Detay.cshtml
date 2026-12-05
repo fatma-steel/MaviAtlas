@@ -5,6 +5,7 @@
 
     string favoriCookie = Context.Request.Cookies["MaviAtlasFavoriler"] ?? "";
     bool isFavori = favoriCookie.Split(',', StringSplitOptions.RemoveEmptyEntries).Contains(Model.Id.ToString());
+    string currentUserUuid = ViewBag.CurrentUserUuid as string ?? "";
 }
 
 <nav aria-label="breadcrumb" class="mb-3">
@@ -54,6 +55,192 @@
     </div>
 </div>
 
+<style>
+    .yorum-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .yorum-alan {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .yorum-alan label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 0;
+    }
+
+    .atlas-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        padding: 0.65rem 0.95rem;
+        color: #fff;
+        font-size: 0.95rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .atlas-input::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+    }
+
+    .atlas-input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(94, 211, 243, 0.65);
+        box-shadow: 0 0 0 3px rgba(94, 211, 243, 0.15);
+    }
+
+    textarea.atlas-input {
+        min-height: 95px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .yorum-form-alt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 0.15rem;
+    }
+
+    .karakter-sayac {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    .yorum-aksiyon-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: rgba(255, 255, 255, 0.85);
+        border-radius: 8px;
+        padding: 0.2rem 0.55rem;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .yorum-aksiyon-btn:hover {
+        background: rgba(94, 211, 243, 0.18);
+        border-color: rgba(94, 211, 243, 0.5);
+        color: #fff;
+    }
+
+    .yorum-aksiyon-btn.sil:hover {
+        background: rgba(239, 68, 68, 0.22);
+        border-color: rgba(239, 68, 68, 0.55);
+        color: #fecaca;
+    }
+</style>
+
+<div class="glass-panel mt-4">
+    <div class="mb-3">
+        <span class="hero-badge">Topluluk Gözlemi</span>
+        <h3 class="fw-bold mb-1">Gözlem &amp; Yorum Ekle</h3>
+        <p class="page-subtitle mb-0">Bu canlıyla ilgili deneyimini veya kısa gözlem notunu paylaş.</p>
+    </div>
+
+    @if (TempData["YorumHata"] != null)
+    {
+        <div class="alert alert-danger py-2 mb-3">@TempData["YorumHata"]</div>
+    }
+
+    <form asp-controller="Tur" asp-action="YorumEkle" method="post" class="yorum-form">
+        <div class="yorum-alan">
+            <label for="kullaniciAdi">Kullanıcı Adı</label>
+            <input type="text" id="kullaniciAdi" name="kullaniciAdi" class="atlas-input"
+                   maxlength="50" required autocomplete="off" placeholder="Adınız veya rumuzunuz" />
+        </div>
+
+        <div class="yorum-alan">
+            <label for="icerik">Yorumunuz</label>
+            <textarea id="icerik" name="icerik" class="atlas-input" rows="3"
+                      maxlength="500" required placeholder="Bu canlıyı nerede gördünüz veya dikkatinizi ne çekti?"></textarea>
+        </div>
+
+        <div class="yorum-form-alt">
+            <span id="yorum-sayac" class="karakter-sayac">0 / 500 karakter</span>
+            <button type="submit" class="btn btn-atlas px-4">Yorumu Gönder</button>
+        </div>
+
+        <input type="hidden" name="turId" value="@Model.Id" />
+    </form>
+</div>
+
+<div class="glass-panel mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Son Yorumlar</h3>
+        <span class="atlas-pill">En güncel @Model.Yorumlar.Count yorum</span>
+    </div>
+
+    @if (Model.Yorumlar.Count == 0)
+    {
+        <p class="page-subtitle mb-0">Bu canlı için henüz yorum yapılmamış. İlk yorumu sen ekleyebilirsin.</p>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var yorum in Model.Yorumlar)
+            {
+                var tarih = DateTimeOffset.FromUnixTimeMilliseconds(yorum.OlusturulmaUnixMilli)
+                                          .ToLocalTime()
+                                          .ToString("dd.MM.yyyy HH:mm");
+                bool benimYorumum = !string.IsNullOrEmpty(currentUserUuid) && yorum.KullaniciUuid == currentUserUuid;
+
+                <div class="ozellik-kutu">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-white">@yorum.KullaniciAdi</span>
+                            @if (benimYorumum)
+                            {
+                                <span class="atlas-pill py-0 px-2" style="font-size: 0.7rem;">Sen</span>
+                            }
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ozellik-etiket mb-0">@tarih</span>
+                            @if (benimYorumum)
+                            {
+                                <button type="button" class="yorum-aksiyon-btn" onclick="yorumDuzenleAc(@yorum.Id)">Düzenle</button>
+                                <form asp-controller="Tur" asp-action="YorumSil" method="post" class="d-inline m-0"
+                                      onsubmit="return confirm('Bu yorumu silmek istediğine emin misin?');">
+                                    <input type="hidden" name="id" value="@yorum.Id" />
+                                    <button type="submit" class="yorum-aksiyon-btn sil">Sil</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+
+                    <p id="yorum-metin-@yorum.Id" class="aciklama-metin mb-0">@yorum.Icerik</p>
+
+                    @if (benimYorumum)
+                    {
+                        <form id="yorum-duzenle-form-@yorum.Id" asp-controller="Tur" asp-action="YorumDuzenle" method="post"
+                              class="d-none mt-2">
+                            <input type="hidden" name="id" value="@yorum.Id" />
+                            <textarea name="icerik" class="atlas-input mb-2" rows="2" maxlength="500" required>@yorum.Icerik</textarea>
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" class="yorum-aksiyon-btn" onclick="yorumDuzenleKapat(@yorum.Id)">İptal</button>
+                                <button type="submit" class="btn btn-atlas btn-sm px-3">Kaydet</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
 <script>
     document.getElementById('btn-favori').addEventListener('click', async function (e) {
         e.preventDefault();
@@ -77,4 +264,22 @@
             console.error("Sunucuya ulaşılamadı:", error);
         }
     });
+
+    const yorumInput = document.getElementById('icerik');
+    const yorumSayac = document.getElementById('yorum-sayac');
+    if (yorumInput && yorumSayac) {
+        yorumInput.addEventListener('input', () => {
+            yorumSayac.textContent = `${yorumInput.value.length} / 500 karakter`;
+        });
+    }
+
+    function yorumDuzenleAc(id) {
+        document.getElementById(`yorum-metin-${id}`).classList.add('d-none');
+        document.getElementById(`yorum-duzenle-form-${id}`).classList.remove('d-none');
+    }
+
+    function yorumDuzenleKapat(id) {
+        document.getElementById(`yorum-duzenle-form-${id}`).classList.add('d-none');
+        document.getElementById(`yorum-metin-${id}`).classList.remove('d-none');
+    }
 </script>

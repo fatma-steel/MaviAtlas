@@ -3,7 +3,6 @@ using MaviAtlas.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<MaviAtlasContext>
     (options => options.UseSqlite("Data Source=maviatlas.db"));
@@ -13,17 +12,55 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MaviAtlasContext>();
     db.Database.EnsureCreated();
+    db.Database.ExecuteSqlRaw(@"
+        CREATE TABLE IF NOT EXISTS Yorumlar (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            TurId INTEGER NOT NULL,
+            KullaniciUuid TEXT NOT NULL DEFAULT '',
+            KullaniciAdi TEXT NOT NULL,
+            Icerik TEXT NOT NULL,
+            OlusturulmaUnixMilli INTEGER NOT NULL,
+            FOREIGN KEY (TurId) REFERENCES Turler(Id) ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS IX_Yorumlar_TurId_OlusturulmaUnixMilli 
+        ON Yorumlar (TurId, OlusturulmaUnixMilli);
+    ");
+
+    try
+    {
+        db.Database.ExecuteSqlRaw("ALTER TABLE Yorumlar ADD COLUMN KullaniciUuid TEXT NOT NULL DEFAULT '';");
+    }
+    catch
+    {
+    }
 }
-// Configure the HTTP request pipeline.
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.Use(async (context, next) =>
+{
+    const string cookieName = "MaviAtlasUserId";
+    if (!context.Request.Cookies.TryGetValue(cookieName, out var userId) || string.IsNullOrWhiteSpace(userId))
+    {
+        userId = Guid.NewGuid().ToString();
+        context.Response.Cookies.Append(cookieName, userId, new CookieOptions
+        {
+            Expires = DateTimeOffset.UtcNow.AddYears(1),
+            HttpOnly = true,
+            IsEssential = true
+        });
+    }
+    context.Items[cookieName] = userId;
+    await next();
+});
+
 app.UseAuthorization();
 app.MapStaticAssets();
 app.MapControllerRoute(

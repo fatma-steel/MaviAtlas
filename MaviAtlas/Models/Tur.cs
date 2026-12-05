@@ -10,5 +10,7 @@ public class Tur
     public string Govde { get; set; } = "";
     public string Aciklama { get; set; } = "";
     public string FotoKaynak { get; set; } = ""; 
+    
+    public List<Yorum> Yorumlar { get; set; } = new();
 }
 
