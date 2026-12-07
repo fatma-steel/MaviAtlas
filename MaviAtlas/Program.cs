@@ -26,6 +26,8 @@ using (var scope = app.Services.CreateScope())
         ON Yorumlar (TurId, OlusturulmaUnixMilli);
     ");
 
+    TurSeed.Tohumla(db);
+
     try
     {
         db.Database.ExecuteSqlRaw("ALTER TABLE Yorumlar ADD COLUMN KullaniciUuid TEXT NOT NULL DEFAULT '';");

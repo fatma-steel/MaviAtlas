@@ -19,14 +19,28 @@ public class TanimaController : Controller
 
     public IActionResult Sonuc(string? alan, string? govde)
     {
-        var sorgu = _db.Turler.AsQueryable();
-        if (!string.IsNullOrEmpty(alan))
-            sorgu = sorgu.Where(t => t.YasamAlani == alan);
-        if (!string.IsNullOrEmpty(govde))
-            sorgu = sorgu.Where(t => t.Govde == govde);
+        var tumu = _db.Turler.ToList();
+        bool alanSecili = !string.IsNullOrEmpty(alan);
+        bool govdeSecili = !string.IsNullOrEmpty(govde);
 
-        ViewBag.Alan = string.IsNullOrEmpty(alan) ? "fark etmez" : alan;
-        ViewBag.Govde = string.IsNullOrEmpty(govde) ? "fark etmez" : govde;
-        return View(sorgu.ToList());
+        var sonuc = tumu
+            .Where(t => (!alanSecili || t.YasamAlani == alan) && (!govdeSecili || t.Govde == govde))
+            .ToList();
+
+        bool tamEslesme = sonuc.Count > 0;
+
+        if(!tamEslesme)
+        {
+            sonuc = tumu
+                .Where(t => (alanSecili && t.YasamAlani == alan) || (govdeSecili && t.Govde == govde))
+                .OrderByDescending(t => alanSecili && t.YasamAlani == alan)
+                .Take(3)
+                .ToList();
+        }
+
+        ViewBag.TamEslesme = tamEslesme;
+        ViewBag.Alan = alanSecili ? alan: "fark etmez";
+        ViewBag.Govde = govdeSecili ? govde : "fark etmez";
+        return View(sonuc);
     }
 }
