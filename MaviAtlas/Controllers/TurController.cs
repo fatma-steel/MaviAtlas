@@ -20,7 +20,7 @@ public class TurController : Controller
     }
 
     public IActionResult Index(string? grup)
-    {
+    { 
         var sorgu = _db.Turler.AsQueryable();
         if (!string.IsNullOrEmpty(grup))
             sorgu = sorgu.Where(t => t.Grup == grup);
