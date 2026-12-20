@@ -1,7 +1,75 @@
-﻿@{
+﻿@model List<MaviAtlas.Models.Duyuru>
+@{
     ViewData["Title"] = "Mavi Atlas";
     ViewData["Arka"] = "arka-dalga";
 }
+
+<style>
+    .duyuru-bolumu {
+        margin-top: 2.5rem;
+    }
+
+    .duyuru-bolumu-baslik {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1rem;
+    }
+
+    .duyuru-kart {
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 1.15rem 1.25rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .duyuru-kart:hover {
+        background: rgba(15, 23, 42, 0.72);
+        border-color: rgba(94, 211, 243, 0.35);
+    }
+
+    .duyuru-ust {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .duyuru-emoji-kutu {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: rgba(94, 211, 243, 0.12);
+        border: 1px solid rgba(94, 211, 243, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+
+    .duyuru-baslik {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    .duyuru-icerik {
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.78);
+        margin: 0;
+        white-space: pre-line;
+        word-break: break-word;
+    }
+</style>
 
 <section class="hero">
     <span class="hero-badge">Deniz Biyoçeşitliliği Rehberi</span>
@@ -26,4 +94,34 @@
         <h3>Gözlemle Tür Tanıma</h3>
         <p>Gördüğün canlının yaşam alanını ve vücut yapısını seçerek olası türleri saniyeler içinde daralt.</p>
     </div>
+</section>
+
+<section class="duyuru-bolumu">
+    <h2 class="duyuru-bolumu-baslik">Duyurular</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="duyuru-kart">
+            <p class="duyuru-icerik">Henüz duyuru eklenmemiş.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            @foreach (var duyuru in Model)
+            {
+                string emoji = duyuru.DuyuruTuru == "canli" ? "🐟" : "📢";
+
+                <div class="col">
+                    <div class="duyuru-kart h-100">
+                        <div class="duyuru-ust">
+                            <div class="duyuru-emoji-kutu" aria-hidden="true">@emoji</div>
+                            <h3 class="duyuru-baslik">@duyuru.Baslik</h3>
+                        </div>
+                        <p class="duyuru-icerik">@duyuru.Icerik</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 </section>

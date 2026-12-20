@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "Duyuru Ekle";
+    ViewData["Arka"] = "arka-deniz";
+}
+
+<style>
+    .admin-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .admin-alan {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .admin-alan label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 0;
+    }
+
+    .atlas-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        padding: 0.6rem 0.9rem;
+        color: #fff;
+        font-size: 0.95rem;
+    }
+
+    .atlas-input option {
+        background: #0f2537;
+        color: #fff;
+    }
+
+    .atlas-input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(94, 211, 243, 0.65);
+        box-shadow: 0 0 0 3px rgba(94, 211, 243, 0.15);
+    }
+
+    textarea.atlas-input {
+        min-height: 110px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+</style>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="glass-panel">
+            <h2 class="fw-bold mb-1">Duyuru Ekle</h2>
+            <p class="page-subtitle mb-3">Ana sayfada listelenecek yeni bir duyuru oluştur.</p>
+
+            @if (TempData["DuyuruBasari"] != null)
+            {
+                <div class="alert alert-success py-2 mb-3">@TempData["DuyuruBasari"]</div>
+            }
+
+            @if (ViewBag.Hata != null)
+            {
+                <div class="alert alert-danger py-2 mb-3">@ViewBag.Hata</div>
+            }
+
+            <form asp-controller="Admin" asp-action="Ekle" method="post" class="admin-form">
+                <div class="admin-alan">
+                    <label for="duyuruTuru">Duyuru Türü</label>
+                    <select id="duyuruTuru" name="duyuruTuru" class="atlas-input" required>
+                        <option value="canli">🐟 Canlı Keşfedilmesi</option>
+                        <option value="genel">📢 Genel Duyuru</option>
+                    </select>
+                </div>
+
+                <div class="admin-alan">
+                    <label for="baslik">Duyuru Başlığı</label>
+                    <input type="text" id="baslik" name="baslik" class="atlas-input" maxlength="120" required autocomplete="off" />
+                </div>
+
+                <div class="admin-alan">
+                    <label for="icerik">Haber İçeriği</label>
+                    <textarea id="icerik" name="icerik" class="atlas-input" rows="4" maxlength="1000" required></textarea>
+                </div>
+
+                <div class="d-flex gap-2 mt-2">
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-atlas-outline">Geri</a>
+                    <button type="submit" class="btn btn-atlas flex-grow-1">Duyuruyu Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

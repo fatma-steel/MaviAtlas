@@ -9,10 +9,14 @@ public class MaviAtlasContext : DbContext
 
     public DbSet<Tur> Turler { get; set; }
     public DbSet<Yorum> Yorumlar { get; set; }
+    public DbSet<Duyuru> Duyurular { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Yorum>()
             .HasIndex(y => new { y.TurId, y.OlusturulmaUnixMilli });
+        
+        modelBuilder.Entity<Duyuru>()
+            .HasIndex(d => d.OlusturulmaUnixMilli);
     }
 }
