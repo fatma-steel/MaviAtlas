@@ -25,6 +25,30 @@ using (var scope = app.Services.CreateScope())
         CREATE INDEX IF NOT EXISTS IX_Yorumlar_TurId_OlusturulmaUnixMilli 
         ON Yorumlar (TurId, OlusturulmaUnixMilli);
     ");
+    
+    db.Database.ExecuteSqlRaw(@"
+        CREATE TABLE IF NOT EXISTS Yorumlar (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            TurId INTEGER NOT NULL,
+            KullaniciUuid TEXT NOT NULL DEFAULT '',
+            KullaniciAdi TEXT NOT NULL,
+            Icerik TEXT NOT NULL,
+            OlusturulmaUnixMilli INTEGER NOT NULL,
+            FOREIGN KEY (TurId) REFERENCES Turler(Id) ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS IX_Yorumlar_TurId_OlusturulmaUnixMilli 
+        ON Yorumlar (TurId, OlusturulmaUnixMilli);
+
+        CREATE TABLE IF NOT EXISTS Duyurular (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            DuyuruTuru TEXT NOT NULL,
+            Baslik TEXT NOT NULL,
+            Icerik TEXT NOT NULL,
+            OlusturulmaUnixMilli INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS IX_Duyurular_OlusturulmaUnixMilli
+        ON Duyurular (OlusturulmaUnixMilli);
+    ");
 
     TurSeed.Tohumla(db);
 
