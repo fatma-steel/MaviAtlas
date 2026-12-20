@@ -4,6 +4,46 @@
     bool isAdmin = ViewBag.IsAdmin is bool b && b;
 }
 
+<style>
+    .admin-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .admin-alan {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .admin-alan label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 0;
+    }
+
+    .atlas-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        padding: 0.6rem 0.9rem;
+        color: #fff;
+        font-size: 0.95rem;
+    }
+
+    .atlas-input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(94, 211, 243, 0.65);
+        box-shadow: 0 0 0 3px rgba(94, 211, 243, 0.15);
+    }
+</style>
+
 <div class="row justify-content-center mt-4">
     <div class="col-md-5">
         <div class="glass-panel">
@@ -19,20 +59,20 @@
             else
             {
                 <h2 class="fw-bold mb-2">Admin Girişi</h2>
-                <p class="page-subtitle mb-4">Yönetim yetkisi için giriş yapın.</p>
+                <p class="page-subtitle mb-3">Yönetim yetkisi için giriş yapın.</p>
 
                 @if (ViewBag.Hata != null)
                 {
                     <div class="alert alert-danger py-2 mb-3">@ViewBag.Hata</div>
                 }
 
-                <form asp-controller="Admin" asp-action="Giris" method="post" class="d-flex flex-column gap-3">
-                    <div class="filtre-grup">
+                <form asp-controller="Admin" asp-action="Giris" method="post" class="admin-form">
+                    <div class="admin-alan">
                         <label for="kullaniciAdi">Kullanıcı Adı</label>
                         <input type="text" id="kullaniciAdi" name="kullaniciAdi" class="atlas-input" required autocomplete="off" />
                     </div>
 
-                    <div class="filtre-grup">
+                    <div class="admin-alan">
                         <label for="sifre">Şifre</label>
                         <input type="password" id="sifre" name="sifre" class="atlas-input" required />
                     </div>
